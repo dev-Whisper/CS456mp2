@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>My Grades</title></head>
+<body>
+<h1>My Grades</h1>
+<p>Logged in as {{ user["username"] }} ({{ user["role"] }})</p>
+
+<table border="1">
+  <tr><th>Course</th><th>Title</th><th>Grade</th></tr>
+  {% for grade_record in grades %}
+  <tr><td>{{ grade_record["code"] }}</td><td>{{ grade_record["title"] }}</td><td>{{ grade_record["grade"] }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Update profile</h2>
+<form method="post" action="/profile">
+  <p>Email: <input name="email" value="{{ user['email'] or '' }}"></p>
+  <p><button type="submit">Save</button></p>
+</form>
+
+<form method="post" action="/logout"><button type="submit">Log out</button></form>
+<p><a href="/">Home</a></p>
+</body>
+</html>

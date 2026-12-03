@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin</title></head>
+<body>
+<h1>Admin Dashboard</h1>
+
+<h2>Users</h2>
+<table border="1">
+  <tr><th>ID</th><th>Username</th><th>Role</th><th>Email</th></tr>
+  {% for user in users %}
+  <tr><td>{{ user["id"] }}</td><td>{{ user["username"] }}</td><td>{{ user["role"] }}</td><td>{{ user["email"] }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>All Grades</h2>
+<table border="1">
+  <tr><th>Student</th><th>Course</th><th>Grade</th><th>Change</th></tr>
+  {% for grade_record in grades %}
+  <tr>
+    <td>{{ grade_record["username"] }}</td><td>{{ grade_record["code"] }}</td><td>{{ grade_record["grade"] }}</td>
+    <td>
+      <form method="post" action="/admin/grade/{{ grade_record['id'] }}">
+        <input name="grade" size="3" required> <button type="submit">Update</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<form method="post" action="/logout"><button type="submit">Log out</button></form>
+<p><a href="/">Home</a></p>
+</body>
+</html>
