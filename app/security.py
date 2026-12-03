@@ -6,7 +6,14 @@ from .db import get_connection
 SESSION_COOKIE = "session_id"
 
 def create_session(user_id):
-    return None
+    session_id = secrets.token_urlsafe(32)
+    connection = get_connection()
+    connection.execute(
+        "INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, datetime('now', '+30 minutes'))",
+        (session_id, user_id),
+    )
+    connection.commit()
+    return session_id
 
 def validate_session():
     return None

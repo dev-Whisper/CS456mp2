@@ -4,7 +4,7 @@ Team: Ali Davachi, Ryan Kispert, Jaxson Oles, Lanna Bradshaw
 
 # Run Command
 
-Requires Python 3.9+. From the repository folder:
+Requires Python 3.9 From the repository folder:
 python run.py
 (On macOS/Linux use `python3 run.py` if `python` is not Python 3.)
 
