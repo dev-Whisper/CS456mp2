@@ -16,10 +16,26 @@ def create_session(user_id):
     return session_id
 
 def validate_session():
-    return None
+    #get session id
+    session_id = request.cookies.get(SESSION_COOKIE)
+    if not session_id:
+        return None
+
+    #find the user for this session only if it hasn't expired
+    return get_connection().execute(
+        "SELECT users.id, users.username, users.role, users.email "
+        "FROM sessions JOIN users ON users.id = sessions.user_id "
+        "WHERE sessions.id = ? AND sessions.expires_at > datetime('now')",
+        (session_id,),
+    ).fetchone()
 
 def invalidate_session(session_id):
-    pass
+    #delete the session
+    if not session_id:
+        return
+    connection = get_connection()
+    connection.execute("DELETE FROM sessions WHERE id = ?", (session_id,))
+    connection.commit()
 
 def login_required(route_function):
     @wraps(route_function)
